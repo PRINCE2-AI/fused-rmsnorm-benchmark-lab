@@ -12,8 +12,11 @@ The PyTorch baseline is an explicit sequence of operations, rather than a compil
 
 ## Results
 
-Run the notebook to generate results. No GPU measurements are included until they are run and verified.
+An interactive run on 18 December 2026 used one Kaggle Tesla T4, PyTorch 2.11.0+cu130 and Triton 3.6.0. All 40 timed combinations passed the reference tolerance. For FP16 with 1024 rows and hidden size 4096, median Triton latency was 75.54 µs versus 732.29 µs for the eager PyTorch reference (9.69x). Estimated logical bandwidth was 222.22 GB/s; the separate 256 MiB device-copy benchmark measured 231.60 GB/s. These are results of one session, not a general speedup against optimized fused implementations.
+
+The [Kaggle notebook](https://www.kaggle.com/code/primce1/fused-rmsnorm-gpu-benchmark-lab) contains the full sweep and plot when a completed version is accessible. Timings are medians measured by `triton.testing.do_bench` after 100 ms warmup and 300 ms measurement per operator. Compiler and runtime versions, tolerance and the input dimensions affect the results.
 
 ## References
 
 The row-wise masked reduction pattern follows the concepts in [Triton's LayerNorm tutorial](https://triton-lang.org/main/getting-started/tutorials/05-layer-norm.html). Timing uses [Triton's do_bench](https://triton-lang.org/main/python-api/generated/triton.testing.do_bench.html).
+
